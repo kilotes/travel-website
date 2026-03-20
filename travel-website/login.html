@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+  <title>登录 - 旅游网</title>
+  <link rel="stylesheet" href="css/style1.css">
+
+  
+  <style>
+    .route-header {
+      text-align: center;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #f5f5f5;
+    }
+    .route-header h2 {
+      color: #2d2d2d;
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+    .route-header p {
+      color: #777;
+      font-size: 16px;
+    }
+
+    .route-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 30px;
+    }
+    .route-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+    }
+
+    .route-title {
+      font-size: 24px;
+      color: #2d2d2d;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+    .route-sub {
+      color: #777;
+      font-size: 14px;
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .user-form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .user-form label {
+      font-weight: 600;
+      color: #555;
+    }
+    .user-form input {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 15px;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .user-form input:focus {
+      border-color: #ff7e5f;
+      box-shadow: 0 0 0 3px rgba(255, 126, 95, 0.2);
+      outline: none;
+    }
+    .user-form button {
+      width: 100%;
+      padding: 14px;
+      background: #ff7e5f;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .user-form button:hover {
+      background: #ff9a7a;
+    }
+    .user-back {
+      text-align: center;
+      margin-top: 20px;
+    }
+    .user-back a {
+      color: #ff7e5f;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    @media (max-width: 600px) {
+      .route-card { max-width: 100%; margin: 0 15px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav>
+      <ul>
+        <li><a href="index.html">首页</a></li>
+        <li><a href="login.html">登录</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="route-header">
+      <h2>用户登录</h2>
+      <p>登录您的旅游网账户</p>
+    </div>
+
+    <div class="route-card">
+      <div class="route-title">登录账户</div>
+      <div class="route-sub">输入账号密码，立即开启旅程</div>
+
+      <form class="user-form" onsubmit="login(event)">
+        <label>用户名：<input type="text" id="username" required placeholder="请输入用户名"/></label>
+        <label>密码：<input type="password" id="password" required placeholder="请输入密码"/></label>
+        <button type="submit">立即登录</button>
+      </form>
+
+      <div class="user-back">
+        <a href="register.html">没有账户？去注册</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+   
+    function login(e) {
+      e.preventDefault();
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+
+      const users = JSON.parse(localStorage.getItem('users') || '[]');
+      const user = users.find(u => u.username === username && u.password === password);
+      if (!user) {
+        alert('用户名或密码错误！');
+        return;
+      }
+
+      localStorage.setItem('currentUser', JSON.stringify(user));
+      alert('登录成功！');
+      location.href = 'index.html';
+    }
+  </script>
+</body>
+</html>

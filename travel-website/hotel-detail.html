@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+  <title>酒店详情 - 旅游网</title>
+  <link rel="stylesheet" href="css/style1.css">
+
+  
+  <style>
+    .route-header {
+      text-align: center;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #f5f5f5;
+    }
+    .route-header h2 {
+      color: #2d2d2d;
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+    .route-header p {
+      color: #777;
+      font-size: 16px;
+    }
+
+    .detail-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+    }
+    .detail-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+    }
+    .detail-image {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+    }
+    .detail-content {
+      padding: 25px;
+    }
+    .detail-title {
+      font-size: 24px;
+      color: #2d2d2d;
+      margin-bottom: 15px;
+    }
+    .detail-price {
+      color: #ff7e5f;
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    .detail-features {
+      color: #555;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+    .detail-features strong {
+      color: #ff7e5f;
+      display: block;
+      margin-bottom: 8px;
+      font-size: 18px;
+    }
+    .booking-form {
+      margin-top: 25px;
+      padding: 20px;
+      background: #f8f9fa;
+      border-radius: 8px;
+    }
+    .booking-form label {
+      display: block;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+    .booking-form input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      margin-bottom: 15px;
+    }
+    .booking-form button {
+      width: 100%;
+      padding: 12px;
+      background: #ff7e5f;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .booking-form button:hover {
+      background: #ff9a7a;
+    }
+    .detail-back {
+      margin-top: 20px;
+      text-align: center;
+    }
+    .detail-back a {
+      color: #ff7e5f;
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav>
+      <ul>
+        <li><a href="index.html">首页</a></li>
+        <li><a href="hotel-list.html">酒店列表</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="route-header">
+      <h2 id="hotelName">酒店详情</h2>
+      <p>完善信息，即可完成预订</p>
+    </div>
+
+    <!-- 详情卡片（JS 注入内容） -->
+    <div class="detail-card" id="hotelMain"></div>
+
+    <!-- 返回列表 -->
+    <div class="detail-back">
+      <a href="hotel-list.html">← 返回酒店列表</a>
+    </div>
+  </main>
+
+  <script>
+    /* ===== 酒店数据库（与原版一致） ===== */
+    const hotelDB = {
+      atour: {
+        name: '亚朵酒店（成都春熙路店）',
+        img: 'travel-images/atour.jpg',
+        price: 468,
+        设施: 'Wi-Fi、下午茶、会议室、洗衣房',
+        房型: '高级大床房 - ￥468/晚'
+      },
+      hp: {
+        name: '希尔顿欢朋（三亚湾）',
+        img: 'travel-images/hampton.jpg',
+        price: 688,
+        设施: 'Wi-Fi、西餐厅、停车场、健身房',
+        房型: '行政大床房 - ￥688/晚'
+      },
+      orange: {
+        name: '桔子水晶（西安钟楼）',
+        img: 'travel-images/orange.jpg',
+        price: 358,
+        设施: 'Wi-Fi、早餐、停车场',
+        房型: '标准双人间 - ￥358/晚'
+      },
+      wh: {
+        name: '万豪（上海浦东）',
+        img: 'travel-images/marriott.jpg',
+        price: 888,
+        设施: 'Wi-Fi、早餐、下午茶、停车场、瑜伽房',
+        房型: '行政套房 - ￥888/晚'
+      },
+      lf: {
+        name: '丽枫酒店（广州塔）',
+        img: 'travel-images/lavande.jpg',
+        price: 278,
+        设施: 'Wi-Fi、早餐、停车场、健身房',
+        房型: '标准双人间 - ￥278/晚'
+      },
+      yrz: {
+        name: '悦榕庄（丽江束河）',
+        img: 'travel-images/banyan.jpg',
+        price: 998,
+        设施: 'Wi-Fi、早餐、停车场、健身房、会议室、下午茶',
+        房型: '豪华套房 - ￥998/晚'
+      },
+      rj: {
+        name: '如家酒店',
+        img: 'travel-images/homeinn.jpg',
+        price: 288,
+        设施: 'Wi-Fi、早餐、停车场、健身房',
+        房型: '标准双人间 - ￥288/晚'
+      },
+      xed: {
+        name: '希尔顿酒店',
+        img: 'travel-images/hworld.jpg',
+        price: 588,
+        设施: 'Wi-Fi、早餐、停车场、健身房',
+        房型: '标准双人间 - ￥588/晚'
+      }
+    };
+
+    /* ===== 动态加载酒店详情 ===== */
+    const params = new URLSearchParams(location.search);
+    const id = params.get('id') || 'atour';
+    const h = hotelDB[id];
+
+    if (!h) {
+      document.getElementById('hotelMain').innerHTML = '<h2>暂无该酒店信息</h2>';
+    } else {
+      document.getElementById('hotelName').textContent = h.name;
+      document.getElementById('hotelMain').innerHTML = `
+        <img src="${h.img}" alt="${h.name}" class="detail-image">
+        <div class="detail-content">
+          <div class="detail-title">${h.name}</div>
+          <div class="detail-price">￥${h.price}/晚</div>
+          <div class="detail-features">
+            <strong>🌟 酒店亮点：</strong>
+            <ul class="feature-list">
+              <li>房型：${h.房型}</li>
+              <li>设施：${h.设施}</li>
+            </ul>
+          </div>
+
+          <!-- 预订表单 -->
+          <form class="booking-form" onsubmit="bookHotel(event, '${id}')">
+            <label>入住日期：<input type="date" class="checkIn" required></label>
+            <label>离店日期：<input type="date" class="checkOut" required></label>
+            <button type="submit">提交预订</button>
+          </form>
+        </div>
+      `;
+    }
+
+    /* ===== 预订 + 订单存储（兼容取消消失） ===== */
+    function bookHotel(e, hotelId) {
+      e.preventDefault();
+      const user = JSON.parse(localStorage.getItem('currentUser'));
+      if (!user) { alert('请先登录！'); location.href = 'login.html'; return; }
+
+      const inDate  = document.querySelector('.checkIn').value;
+      const outDate = document.querySelector('.checkOut').value;
+      if (new Date(inDate) >= new Date(outDate)) { alert('离店日期必须晚于入住日期！'); return; }
+
+      const h      = hotelDB[hotelId];
+      const nights = (new Date(outDate) - new Date(inDate)) / 86400000;
+      const order  = {
+        orderId: 'H' + Date.now() + Math.floor(Math.random() * 100),
+        type   : '酒店',
+        name   : h.name,
+        inDate,
+        outDate,
+        nights,
+        unitPrice: h.price,
+        total    : h.price * nights,
+        status   : '已支付',
+        createAt : new Date().toLocaleString()
+      };
+
+      // 写入 localStorage（与取消消失逻辑兼容）
+      let orders = JSON.parse(localStorage.getItem('myOrders') || '[]');
+      orders.unshift(order);
+      localStorage.setItem('myOrders', JSON.stringify(orders));
+
+      alert('预订成功！正在跳转…');
+      location.href = 'my-order.html';
+    }
+  </script>
+</body>
+</html>

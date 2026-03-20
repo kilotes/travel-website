@@ -1,0 +1,355 @@
+<!-- domestic-short.html -->                                                           <!-- 文件说明：国内短线（周边短途游）列表页面 -->
+<!DOCTYPE html>                                                                         <!-- 声明文档类型为HTML5 -->
+<html lang="zh-CN">                                                                    <!-- 根元素，语言设为简体中文 -->
+<head>                                                                                 <!-- 头部区域 -->
+  <meta charset="UTF-8"/>                                                              <!-- 设置字符编码为UTF-8 -->
+  <title>国内短线 - 旅游网</title>                                                     <!-- 页面标题：浏览器标签显示 -->
+  <link rel="stylesheet" href="css/style1.css"/>                                        <!-- 引入基础样式表 -->
+  
+  <style>
+    /* 页面专属优化样式 */
+    .route-container {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+    
+    .route-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    
+    .route-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+    }
+    
+    .route-image {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 0;
+    }
+    
+    .route-content {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .route-title {
+      font-size: 20px;
+      color: #2d2d2d;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .route-price {
+      color: #ff7e5f;
+      font-weight: bold;
+    }
+    
+    .route-features {
+      margin-top: 15px;
+      color: #555;
+      line-height: 1.7;
+      flex: 1;
+    }
+    
+    .route-features strong {
+      color: #ff7e5f;
+      display: block;
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+    
+    .feature-list {
+      padding-left: 20px;
+      margin: 0;
+    }
+    
+    .feature-list li {
+      margin-bottom: 6px;
+      position: relative;
+    }
+    
+    .feature-list li:before {
+      content: "✓";
+      color: #4CAF50;
+      font-weight: bold;
+      position: absolute;
+      left: -20px;
+    }
+    
+    .route-header {
+      text-align: center;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #f5f5f5;
+    }
+    
+    .route-header h2 {
+      color: #2d2d2d;
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+    
+    .route-header p {
+      color: #777;
+      font-size: 16px;
+    }
+  </style>
+</head>                                                                                <!-- 头部结束 -->
+<body>                                                                                 <!-- 页面主体 -->
+  <header>                                                                             <!-- 页头区域 -->
+    <nav>                                                                              <!-- 导航栏容器 -->
+      <ul>                                                                             <!-- 无序列表：主导航菜单 -->
+        <li><a href="index.html">首页</a></li>                                         <!-- 列表项：首页链接 -->
+        <li><a href="domestic-long.html">国内长线</a></li>                             <!-- 列表项：国内长线链接 -->
+        <li><a href="domestic-short.html">国内短线</a></li>                            <!-- 列表项：国内短线（当前页高亮） -->
+        <li><a href="abroad.html">出境游</a></li>                                      <!-- 列表项：出境游链接 -->
+      </ul>                                                                             <!-- 列表结束 -->
+    </nav>                                                                              <!-- 导航栏结束 -->
+  </header>                                                                            <!-- 页头结束 -->
+
+  <main>                                                                               <!-- 主体内容区 -->
+    <div class="route-header">
+      <h2>周边短途游</h2>
+      <p>周末休闲好去处，说走就走的旅行</p>
+    </div>
+    
+    <ul class="route-container">                                                       <!-- 外层无序列表：线路卡片容器 -->
+
+      <!-- 苏州园林线路卡片 -->
+      <li class="route-card">
+        <img src="travel-images/suzhou.jpg" class="route-image" alt="苏州园林">
+        <div class="route-content">
+          <div class="route-title">
+            <span>苏州园林1日游</span>
+            <span class="route-price">￥199</span>
+          </div>
+          <div class="route-features">
+            <strong>🌟 特色介绍：</strong>
+            <ul class="feature-list">
+              <li>拙政园：中国四大名园之首，明代园林艺术巅峰之作</li>
+              <li>狮子林：以假山群闻名，乾隆皇帝题字"真趣"</li>
+              <li>平江路：漫步江南水乡，品尝松鼠桂鱼、蟹黄汤包</li>
+              <li>寒山寺："姑苏城外寒山寺，夜半钟声到客船"诗中意境</li>
+            </ul>
+          </div>
+          <button class="book-btn">立即预订</button>
+        </div>
+      </li>
+
+      <!-- 杭州西湖线路卡片 -->
+      <li class="route-card">
+        <img src="travel-images/xihu.jpg" class="route-image" alt="杭州西湖">
+        <div class="route-content">
+          <div class="route-title">
+            <span>杭州西湖2日游</span>
+            <span class="route-price">￥399</span>
+          </div>
+          <div class="route-features">
+            <strong>🌟 特色介绍：</strong>
+            <ul class="feature-list">
+              <li>西湖十景：三潭印月、苏堤春晓、断桥残雪等经典景观</li>
+              <li>灵隐寺：千年古刹，济公出家地，飞来峰石刻造像</li>
+              <li>龙井村：品西湖龙井，体验采茶炒茶乐趣</li>
+              <li>河坊街：南宋御街，尝葱包烩、定胜糕等杭帮小吃</li>
+            </ul>
+          </div>
+          <button class="book-btn">立即预订</button>
+        </div>
+      </li>
+
+      <!-- 黄山线路卡片 -->
+      <li class="route-card">
+        <img src="travel-images/huangshan.jpg" class="route-image" alt="黄山风光">
+        <div class="route-content">
+          <div class="route-title">
+            <span>黄山3日游</span>
+            <span class="route-price">￥799</span>
+          </div>
+          <div class="route-features">
+            <strong>🌟 特色介绍：</strong>
+            <ul class="feature-list">
+              <li>黄山四绝：奇松（迎客松）、怪石（飞来石）、云海、温泉</li>
+              <li>光明顶：黄山第二高峰，观日出云海最佳位置</li>
+              <li>西海大峡谷："梦幻景区"，悬空栈道体验</li>
+              <li>宏村："中国画里的乡村"，徽派建筑代表作</li>
+            </ul>
+          </div>
+          <button class="book-btn">立即预订</button>
+        </div>
+      </li>
+
+    </ul>                                                                               <!-- 外层列表结束 -->
+  </main> 
+  
+  <!-- ===== 统一预订弹窗 + 功能 ===== -->
+<!-- 弹窗样式 -->
+<style>
+  .booking-modal {
+    position: fixed;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,.45);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+  }
+  .booking-box {
+    background: #fff;
+    padding: 28px 36px;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0,0,0,.18);
+    text-align: center;
+    min-width: 300px;
+  }
+  .booking-box h3 {
+    margin: 0 0 12px;
+    color: #ff7e5f;
+  }
+  .booking-box p {
+    margin: 0 0 20px;
+    color: #555;
+  }
+  .booking-box button {
+    padding: 10px 24px;
+    background: #ff7e5f;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+  }
+  .booking-box button:hover {
+    background: #ff9a7a;
+  }
+  /* 立即预订按钮 */
+  .book-btn {
+    margin-left: auto;
+    background: #ff7e5f;
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.3s;
+  }
+  .book-btn:hover {
+    background: #ff9a7a;
+  }
+</style>
+
+<!-- 弹窗结构 -->
+<div class="booking-modal" id="bookModal">
+  <div class="booking-box">
+    <h3>预订成功</h3>
+    <p id="modalText">订单已加入「我的订单」</p>
+    <button onclick="closeModal()">知道了</button>
+  </div>
+</div>
+
+
+<style>
+  .booking-modal { position: fixed; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,.45); display: none; align-items: center; justify-content: center; z-index: 9999; }
+  .booking-box { background: #fff; padding: 28px 36px; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,.18); text-align: center; min-width: 300px; }
+  .booking-box h3 { margin: 0 0 12px; color: #ff7e5f; }
+  .booking-box p { margin: 0 0 20px; color: #555; }
+  .booking-box button { padding: 10px 24px; background: #ff7e5f; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 15px; }
+  .booking-box button:hover { background: #ff9a7a; }
+  /* 立即预订按钮 */
+  .book-btn { margin-left: auto; background: #ff7e5f; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 14px; transition: background 0.3s; }
+  .book-btn:hover { background: #ff9a7a; }
+</style>
+
+<!-- 弹窗结构 -->
+<div class="booking-modal" id="bookModal">
+  <div class="booking-box">
+    <h3>预订成功</h3>
+    <p id="modalText">订单已加入「我的订单」</p>
+    <button onclick="closeModal()">知道了</button>
+  </div>
+</div>
+
+<!-- 通用脚本 -->
+<script>
+  /* ===== 弹窗控制 ===== */
+  function openModal(text = '订单已加入「我的订单」') {
+    document.getElementById('modalText').textContent = text;
+    document.getElementById('bookModal').style.display = 'flex';
+  }
+  function closeModal() {
+    document.getElementById('bookModal').style.display = 'none';
+  }
+
+  /* ===== 统一预订逻辑（含类型判断） ===== */
+  function bookNow(name, price, img = 'travel-images/default.jpg', type = '线路') {
+  const user = JSON.parse(localStorage.getItem('currentUser'));
+  if (!user) { openModal('请先登录！'); return; }
+
+  const orderId = 'O' + Date.now() + Math.floor(Math.random() * 100);
+  const order = {
+    orderId,
+    type: type,
+    name: name,
+    img: img,
+    total: price,
+    createAt: new Date().toLocaleString(),
+    status: '已支付'
+  };
+
+  if (type === '酒店') {
+    const inDate  = prompt('请输入入住日期 (格式: YYYY-MM-DD):');
+    const outDate = prompt('请输入离店日期 (格式: YYYY-MM-DD):');
+    if (!inDate || !outDate) { openModal('日期不能为空！'); return; }
+    const nights = Math.ceil((new Date(outDate) - new Date(inDate)) / 86400000);
+    order.inDate  = inDate;
+    order.outDate = outDate;
+    order.nights  = nights;
+  }
+
+  // 防止重复下单
+  let orders = JSON.parse(localStorage.getItem('myOrders') || '[]');
+  if (orders.some(o => o.name === name && o.total == price)) {
+   openModal('订单已存在！', 'warning');
+    return;
+  }
+
+  orders.unshift(order);
+  localStorage.setItem('myOrders', JSON.stringify(orders));
+  openModal(); // 不跳转
+}
+
+  /* ===== 为所有「立即预订」按钮绑定事件 ===== */
+  document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.book-btn').forEach(btn =>
+    btn.addEventListener('click', e => {
+      const card = e.target.closest('li') || e.target.closest('.route-card') || e.target.closest('.abroad-card');
+      const name = card.querySelector('strong')?.textContent || card.querySelector('.route-title')?.textContent || '未知名称';
+      const price = card.textContent.match(/￥(\d+)/)?.[1] || '0';
+      const img  = card.querySelector('img')?.src || 'travel-images/default.jpg';
+      const type = location.pathname.includes('hotel') ? '酒店' : '线路';
+      bookNow(name, price, img, type);
+    }, { once: true }) // ← 只点一次
+  );
+});
+</script>
+<!-- ===== 预订功能追加完成 ===== -->
+</body>                                                                                <!-- 页面主体结束 -->
+</html>

@@ -1,0 +1,341 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+  <title>酒店列表 - 旅游网</title>
+  <link rel="stylesheet" href="css/style1.css">
+
+  
+  <style>
+    
+    .route-container {          /* 复用同名容器，省样式 */
+      list-style: none;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .route-card {             
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .route-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+    }
+
+    .route-image {             
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 0;
+    }
+
+    .route-content {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .route-title {
+      font-size: 20px;
+      color: #2d2d2d;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .route-price {
+      color: #ff7e5f;
+      font-weight: bold;
+    }
+
+    .route-features {
+      margin-top: 15px;
+      color: #555;
+      line-height: 1.7;
+      flex: 1;
+    }
+
+    .route-features strong {
+      color: #ff7e5f;
+      display: block;
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+
+    .feature-list {
+      padding-left: 20px;
+      margin: 0;
+    }
+
+    .feature-list li {
+      margin-bottom: 6px;
+      position: relative;
+    }
+
+    .feature-list li:before {
+      content: "✓";
+      color: #4CAF50;
+      font-weight: bold;
+      position: absolute;
+      left: -20px;
+    }
+
+    .route-header {
+      text-align: center;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #f5f5f5;
+    }
+
+    .route-header h2 {
+      color: #2d2d2d;
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .route-header p {
+      color: #777;
+      font-size: 16px;
+    }
+
+    /* 排序栏同款 */
+    .filter-bar {
+      text-align: center;
+      margin-bottom: var(--space-lg);
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav>
+      <ul>
+        <li><a href="index.html">首页</a></li>
+        <li><a href="hotel-list.html">酒店预订</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    
+    <div class="route-header">
+      <h2>酒店列表</h2>
+      <p>精选品质酒店，为您的旅程增添舒适</p>
+    </div>
+
+   
+    <div class="filter-bar">
+      <label>
+        排序：
+        <select id="sort" onchange="sortHotels()">
+          <option value="default">默认</option>
+          <option value="asc">价格从低到高</option>
+          <option value="desc">价格从高到低</option>
+        </select>
+      </label>
+    </div>
+
+    
+    <ul class="route-container" id="hotelList">
+
+      <!-- 亚朵酒店 -->
+      <li class="route-card" data-price="468">
+        <img src="travel-images/atour.jpg" class="route-image" alt="亚朵酒店">
+        <div class="route-content">
+          <div class="route-title">
+            <span>亚朵酒店（成都春熙路）</span>
+            <span class="route-price">￥468/晚</span>
+          </div>
+          <div class="route-features">
+            <strong>🌟 酒店亮点：</strong>
+            <ul class="feature-list">
+              <li>春熙路商圈核心位置，步行可达 IFS、太古里</li>
+              <li>全屋智能语音，免费迷你吧 + 现磨咖啡</li>
+              <li>24 小时图书馆 + 健身房，商旅休闲两不误</li>
+              <li>赠送双人自助早餐，延迟退房至 16:00</li>
+            </ul>
+          </div>
+          <button onclick="location.href='hotel-detail.html?id=atour'">查看详情</button>
+        </div>
+      </li>
+
+      <!-- 希尔顿欢朋 -->
+      <li class="route-card" data-price="688">
+        <img src="travel-images/hampton.jpg" class="route-image" alt="希尔顿欢朋">
+        <div class="route-content">
+          <div class="route-title">
+            <span>希尔顿欢朋（三亚湾）</span>
+            <span class="route-price">￥688/晚</span>
+          </div>
+          <div class="route-features">
+            <strong>🌟 酒店亮点：</strong>
+            <ul class="feature-list">
+              <li>三亚湾椰梦长廊一线海景，步行 2 分钟到沙滩</li>
+              <li>国际品牌床垫 + 55㎡ 超大客房，均配观景阳台</li>
+              <li>屋顶无边泳池，网红打卡日出 / 晚霞</li>
+              <li>免费接机 + 亲子俱乐部，带娃无压力</li>
+            </ul>
+          </div>
+          <button onclick="location.href='hotel-detail.html?id=hp'">查看详情</button>
+        </div>
+      </li>
+
+      <!-- 桔子水晶 -->
+      <li class="route-card" data-price="358">
+        <img src="travel-images/orange.jpg" class="route-image" alt="桔子水晶">
+        <div class="route-content">
+          <div class="route-title">
+            <span>桔子水晶（西安钟楼）</span>
+            <span class="route-price">￥358/晚</span>
+          </div>
+          <div class="route-features">
+            <strong>🌟 酒店亮点：</strong>
+            <ul class="feature-list">
+              <li>钟楼商圈核心，地铁口步行 3 分钟，打卡回民街</li>
+              <li>智能客控 + 蓝牙音箱，一键场景模式</li>
+              <li>全屋新风系统 + 深睡床垫，缓解旅途疲劳</li>
+              <li>赠送双人自助早餐 + 迷你吧软饮</li>
+            </ul>
+          </div>
+          <button onclick="location.href='hotel-detail.html?id=orange'">查看详情</button>
+        </div>
+      </li>
+
+      <!-- 万豪 -->
+      <li class="route-card" data-price="888">
+        <img src="travel-images/marriott.jpg" class="route-image" alt="万豪">
+        <div class="route-content">
+          <div class="route-title">
+            <span>万豪（上海浦东）</span>
+            <span class="route-price">￥888/晚</span>
+          </div>
+          <div class="route-features">
+            <strong>🌟 酒店亮点：</strong>
+            <ul class="feature-list">
+              <li>浦东陆家嘴核心，俯瞰东方明珠夜景</li>
+              <li>54㎡ 行政房 + 落地窗，配 Nespresso 咖啡机</li>
+              <li>行政酒廊下午茶 + 晚间 Happy Hour 免费</li>
+              <li>室内恒温泳池 + 24h 健身房，商务休闲两不误</li>
+            </ul>
+          </div>
+          <button onclick="location.href='hotel-detail.html?id=wh'">查看详情</button>
+        </div>
+      </li>
+
+      <!-- 丽枫 -->
+      <li class="route-card" data-price="698">
+        <img src="travel-images/lavande.jpg" class="route-image" alt="丽枫">
+        <div class="route-content">
+          <div class="route-title">
+            <span>丽枫酒店（广州塔）</span>
+            <span class="route-price">￥698/晚</span>
+          </div>
+          <div class="route-features">
+            <strong>🌟 酒店亮点：</strong>
+            <ul class="feature-list">
+              <li>广州塔脚下，步行 5 分钟到江边，夜景无敌</li>
+              <li>法式香氛主题 + 深睡床垫，助眠薰衣草香</li>
+              <li>智能客控 + 蓝牙音箱，一键切换场景</li>
+              <li>赠送双人自助早餐，延迟退房至 14:00</li>
+            </ul>
+          </div>
+          <button onclick="location.href='hotel-detail.html?id=lf'">查看详情</button>
+        </div>
+      </li>
+
+      <!-- 悦榕庄 -->
+      <li class="route-card" data-price="998">
+        <img src="travel-images/banyan.jpg" class="route-image" alt="悦榕庄">
+        <div class="route-content">
+          <div class="route-title">
+            <span>悦榕庄（丽江束河）</span>
+            <span class="route-price">￥998/晚</span>
+          </div>
+          <div class="route-features">
+            <strong>🌟 酒店亮点：</strong>
+            <ul class="feature-list">
+              <li>束河古镇私享园林，独栋别墅带私人泡池</li>
+              <li>雪山全景客房 + 户外恒温泳池，拍照出片</li>
+              <li>悦榕 SPA 精油按摩，放松身心高原舒缓</li>
+              <li>双人下午茶 + 纳西风味晚餐，地道体验</li>
+            </ul>
+          </div>
+          <button onclick="location.href='hotel-detail.html?id=yrz'">查看详情</button>
+        </div>
+      </li>
+
+      <!-- 如家 -->
+      <li class="route-card" data-price="288">
+        <img src="travel-images/homeinn.jpg" class="route-image" alt="如家">
+        <div class="route-content">
+          <div class="route-title">
+            <span>如家酒店</span>
+            <span class="route-price">￥288/晚</span>
+          </div>
+          <div class="route-features">
+            <strong>🌟 酒店亮点：</strong>
+            <ul class="feature-list">
+              <li>全国 400+ 城市覆盖，出差中转首选</li>
+              <li>全新升级 HomeInn Neo 客房，简约实用</li>
+              <li>免费自助早餐 + 24h 热水，高性价比</li>
+              <li>会员延迟退房 + 积分兑房，商旅省钱</li>
+            </ul>
+          </div>
+          <button onclick="location.href='hotel-detail.html?id=rj'">查看详情</button>
+        </div>
+      </li>
+
+      <!-- 希尔顿 -->
+      <li class="route-card" data-price="588">
+        <img src="travel-images/hworld.jpg" class="route-image" alt="希尔顿">
+        <div class="route-content">
+          <div class="route-title">
+            <span>希尔顿酒店</span>
+            <span class="route-price">￥588/晚</span>
+          </div>
+          <div class="route-features">
+            <strong>🌟 酒店亮点：</strong>
+            <ul class="feature-list">
+              <li>国际五星品牌，服务标准全球统一</li>
+              <li>40㎡ 豪华房 + 落地窗，城市景观尽收眼底</li>
+              <li>室内恒温泳池 + 24h 健身房，商务休闲双满足</li>
+              <li>赠送双人自助早餐，会员积分可兑免费房</li>
+            </ul>
+          </div>
+          <button onclick="location.href='hotel-detail.html?id=xed'">查看详情</button>
+        </div>
+      </li>
+
+    </ul>
+  </main>
+
+  <script>
+    function sortHotels() {
+      const ul = document.getElementById('hotelList');
+      const items = Array.from(ul.children);
+      const sort = document.getElementById('sort').value;
+      items.sort((a, b) => {
+        const priceA = parseInt(a.dataset.price);
+        const priceB = parseInt(b.dataset.price);
+        return sort === 'asc'  ? priceA - priceB :
+               sort === 'desc' ? priceB - priceA : 0;
+      });
+      items.forEach(li => ul.appendChild(li));
+    }
+  </script>
+</body>
+</html>

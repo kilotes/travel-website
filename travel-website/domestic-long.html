@@ -1,0 +1,432 @@
+<!-- domestic-long.html -->                                                            <!-- 文件说明：国内长线列表页面 -->
+<!DOCTYPE html>                                                                         <!-- 声明文档类型为HTML5 -->
+<html lang="zh-CN">                                                                    <!-- 根元素，语言设为简体中文 -->
+<head>                                                                                 <!-- 头部区域 -->
+  <meta charset="UTF-8"/>                                                              <!-- 设置字符编码为UTF-8 -->
+  <title>国内长线 - 旅游网</title>                                                     <!-- 页面标题：浏览器标签显示 -->
+  <link rel="stylesheet" href="css/style1.css"/>                                        <!-- 引入基础样式表 -->
+  
+  <style>
+    /* 页面专属优化样式 */
+    #routeList {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(800px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    
+    #routeList li {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex !important;
+      align-items: center;
+      gap: 20px;
+    }
+    
+    #routeList li:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    }
+    
+    #routeList img {
+      border-radius: 8px;
+      width: 280px !important;
+      height: 180px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    
+    .route-info {
+      flex: 1;
+      text-align: left;
+    }
+    
+    .route-info strong:first-child {
+      font-size: 18px;
+      color: #2d2d2d;
+      display: block;
+      margin-bottom: 8px;
+    }
+    
+    .route-info small {
+      color: #666;
+      display: block;
+      margin-bottom: 12px;
+    }
+    
+    .route-features {
+      color: #444;
+      line-height: 1.6;
+    }
+    
+    .route-features strong {
+      color: #ff7e5f;
+      display: block;
+      margin-bottom: 8px;
+    }
+    
+    .route-features li {
+      margin-bottom: 4px;
+      padding-left: 16px;
+      position: relative;
+      display: list-item !important;
+      box-shadow: none !important;
+      transform: none !important;
+    }
+    
+    .route-features li:before {
+      content: "•";
+      color: #ff7e5f;
+      position: absolute;
+      left: 0;
+    }
+    
+    .filter-container {
+      margin-bottom: 20px;
+      padding: 15px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    
+    .filter-container input {
+      width: 300px;
+      padding: 10px 15px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+  </style>
+</head>                                                                                <!-- 头部结束 -->
+<body>                                                                                 <!-- 页面主体 -->
+  <header>                                                                             <!-- 页头区域 -->
+    <nav>                                                                              <!-- 导航栏容器 -->
+      <ul>                                                                             <!-- 无序列表：主导航菜单 -->
+        <li><a href="index.html">首页</a></li>                                         <!-- 列表项：首页链接 -->
+        <li><a href="domestic-long.html">国内长线</a></li>                             <!-- 列表项：国内长线（当前页高亮） -->
+        <li><a href="domestic-short.html">国内短线</a></li>                            <!-- 列表项：国内短线链接 -->
+        <li><a href="abroad.html">出境游</a></li>                                      <!-- 列表项：出境游链接 -->
+      </ul>                                                                             <!-- 列表结束 -->
+    </nav>                                                                              <!-- 导航栏结束 -->
+  </header>                                                                            <!-- 页头结束 -->
+
+  <main>                                                                               <!-- 主体内容区 -->
+    <h2>国内长线旅游线路</h2>                                                          <!-- 二级标题：页面标题 -->
+    
+    
+    
+    <ul id="routeList">                                                                 <!-- 无序列表：线路卡片容器，id用于脚本筛选 -->
+
+      <!-- 青海湖线路卡片 -->
+      <li>
+        <img src="travel-images/qinghai.jpg" alt="青海湖风光">
+        <div class="route-info">
+          <strong>青海湖+茶卡盐湖5日游</strong> — ￥2699
+          <small>西宁进出，含塔尔寺、骑行体验</small>
+          <div class="route-features">
+            <strong>🌟 特色介绍：</strong>
+            <ul>
+              <li>青海湖：中国最大内陆湖，环湖西路骑行邂逅绝美湖景</li>
+              <li>茶卡盐湖："天空之镜"，盐湖倒影摄影天堂</li>
+              <li>塔尔寺：藏传佛教格鲁派六大寺院之一，酥油花艺术珍品</li>
+              <li>金银滩草原：王洛宾《在那遥远的地方》创作地</li>
+            </ul>
+          </div>
+          <button class="book-btn">立即预订</button>
+        </div>
+      </li>
+
+      <!-- 张家界线路卡片 -->
+      <li>
+        <img src="travel-images/zjj.jpg" alt="张家界风光">
+        <div class="route-info">
+          <strong>张家界+凤凰古城6日游</strong> — ￥3199
+          <small>天门山玻璃栈道/苗寨夜景</small>
+          <div class="route-features">
+            <strong>🌟 特色介绍：</strong>
+            <ul>
+              <li>张家界国家森林公园：阿凡达悬浮山取景地，三千奇峰八百秀水</li>
+              <li>天门山：99道弯盘山公路，海拔1518米玻璃栈道挑战</li>
+              <li>凤凰古城：沱江吊脚楼夜景，沈从文笔下的边城风情</li>
+              <li>芙蓉镇：挂在瀑布上的千年古镇</li>
+            </ul>
+          </div>
+          <button class="book-btn">立即预订</button>
+        </div>
+      </li>
+
+      <!-- 稻城亚丁线路卡片 -->
+      <li>
+        <img src="travel-images/daocheng.jpg" alt="稻城亚丁风光">
+        <div class="route-info">
+          <strong>稻城亚丁+新都桥8日游</strong> — ￥4299
+          <small>高原摄影天堂，含氧气瓶</small>
+          <div class="route-features">
+            <strong>🌟 特色介绍：</strong>
+            <ul>
+              <li>亚丁三神山：仙乃日、央迈勇、夏诺多吉守护雪山</li>
+              <li>牛奶海/五色海：海拔4600米高原海子，碧蓝如玉</li>
+              <li>新都桥："摄影天堂"，十里长廊光影变幻</li>
+              <li>洛绒牛场：雪山草甸牦牛群，徒步最佳起点</li>
+            </ul>
+          </div>
+          <button class="book-btn">立即预订</button>
+        </div>
+      </li>
+
+      <!-- 甘南线路卡片 -->
+      <li>
+        <img src="travel-images/gannan.jpg" alt="甘南风光">
+        <div class="route-info">
+          <strong>甘南扎尕那+拉卜楞寺7日游</strong> — ￥3599
+          <small>小众藏域，草原星空露营</small>
+          <div class="route-features">
+            <strong>🌟 特色介绍：</strong>
+            <ul>
+              <li>扎尕那："石头匣子"，洛克笔下的亚当夏娃诞生地</li>
+              <li>拉卜楞寺：世界最长转经长廊，藏学府最高殿堂</li>
+              <li>桑科草原：骑马射箭，体验藏族游牧生活</li>
+              <li>郎木寺：白龙江源头，一寺跨甘川两省</li>
+            </ul>
+          </div>
+          <button class="book-btn">立即预订</button>
+        </div>
+      </li>
+
+      <!-- 长白山线路卡片 -->
+      <li>
+        <img src="travel-images/changbai.jpg" alt="长白山风光">
+        <div class="route-info">
+          <strong>长白山+镜泊湖5日游</strong> — ￥2899
+          <small>天池北坡/火山温泉/朝鲜美食</small>
+          <div class="route-features">
+            <strong>🌟 特色介绍：</strong>
+            <ul>
+              <li>长白山天池：火山口形成的高山湖泊，神秘莫测</li>
+              <li>长白瀑布：落差68米，松花江源头</li>
+              <li>镜泊湖：世界最大火山熔岩堰塞湖，吊水楼瀑布</li>
+              <li>朝鲜民俗村：体验辣白菜制作，品尝打糕米酒</li>
+            </ul>
+          </div>
+          <button class="book-btn">立即预订</button>
+        </div>
+      </li>
+
+      <!-- 西藏线路卡片 -->
+      <li>
+        <img src="travel-images/tibet.jpg" alt="西藏风光">
+        <div class="route-info">
+          <strong>西藏拉萨7日游</strong> — ￥3999
+          <small>布达拉宫/大昭寺/纳木错</small>
+          <div class="route-features">
+            <strong>🌟 特色介绍：</strong>
+            <ul>
+              <li>布达拉宫：世界上海拔最高的宫殿，藏文化宝库</li>
+              <li>大昭寺：释迦牟尼12岁等身像，信徒朝拜中心</li>
+              <li>纳木错："天湖"，念青唐古拉雪山相伴</li>
+              <li>羊卓雍措：湖水蓝如绸缎，高原蓝宝石</li>
+            </ul>
+          </div>
+          <button class="book-btn">立即预订</button>
+        </div>
+      </li>
+
+      <!-- 新疆线路卡片 -->
+      <li>
+        <img src="travel-images/xinjiang2.jpg" alt="新疆风光">
+        <div class="route-info">
+          <strong>新疆喀纳斯10日游</strong> — ￥4999
+          <small>禾木/五彩滩/魔鬼城</small>
+          <div class="route-features">
+            <strong>🌟 特色介绍：</strong>
+            <ul>
+              <li>喀纳斯湖：变色湖奇观，传说中的水怪之谜</li>
+              <li>禾木村：图瓦人村落，木屋炊烟晨雾仙境</li>
+              <li>五彩滩：一河两岸，南岸绿洲北岸雅丹</li>
+              <li>魔鬼城：风蚀地貌，夜晚如魔鬼呼啸</li>
+            </ul>
+          </div>
+          <button class="book-btn">立即预订</button>
+        </div>
+      </li>
+
+      <!-- 云南线路卡片 -->
+      <li>
+        <img src="travel-images/yunnan.jpg" alt="云南风光">
+        <div class="route-info">
+          <strong>云南大理丽江6日游</strong> — ￥2999
+          <small>洱海/玉龙雪山/丽江古城</small>
+          <div class="route-features">
+            <strong>🌟 特色介绍：</strong>
+            <ul>
+              <li>洱海：环海骑行，喜洲古镇白族民居</li>
+              <li>玉龙雪山：北半球最近赤道终年积雪的山脉</li>
+              <li>丽江古城：世界文化遗产，四方街纳西风情</li>
+              <li>虎跳峡：长江第一大峡谷，徒步爱好者天堂</li>
+            </ul>
+          </div>
+          <button class="book-btn">立即预订</button>
+        </div>
+      </li>
+
+    </ul>                                                                               <!-- 线路列表结束 -->
+  </main>                                                                              <!-- 主体内容结束 -->
+<!-- ===== 统一预订弹窗 + 功能 ===== -->
+<!-- 弹窗样式 -->
+<style>
+  .booking-modal {
+    position: fixed;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,.45);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+  }
+  .booking-box {
+    background: #fff;
+    padding: 28px 36px;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0,0,0,.18);
+    text-align: center;
+    min-width: 300px;
+  }
+  .booking-box h3 {
+    margin: 0 0 12px;
+    color: #ff7e5f;
+  }
+  .booking-box p {
+    margin: 0 0 20px;
+    color: #555;
+  }
+  .booking-box button {
+    padding: 10px 24px;
+    background: #ff7e5f;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+  }
+  .booking-box button:hover {
+    background: #ff9a7a;
+  }
+  /* 立即预订按钮 */
+  .book-btn {
+    margin-left: auto;
+    background: #ff7e5f;
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background 0.3s;
+  }
+  .book-btn:hover {
+    background: #ff9a7a;
+  }
+</style>
+
+<!-- 弹窗结构 -->
+<div class="booking-modal" id="bookModal">
+  <div class="booking-box">
+    <h3>预订成功</h3>
+    <p id="modalText">订单已加入「我的订单」</p>
+    <button onclick="closeModal()">知道了</button>
+  </div>
+</div>
+
+<style>
+  .booking-modal { position: fixed; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,.45); display: none; align-items: center; justify-content: center; z-index: 9999; }
+  .booking-box { background: #fff; padding: 28px 36px; border-radius: 12px; box-shadow: 0 8px 32px rgba(0,0,0,.18); text-align: center; min-width: 300px; }
+  .booking-box h3 { margin: 0 0 12px; color: #ff7e5f; }
+  .booking-box p { margin: 0 0 20px; color: #555; }
+  .booking-box button { padding: 10px 24px; background: #ff7e5f; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-size: 15px; }
+  .booking-box button:hover { background: #ff9a7a; }
+  /* 立即预订按钮 */
+  .book-btn { margin-left: auto; background: #ff7e5f; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 14px; transition: background 0.3s; }
+  .book-btn:hover { background: #ff9a7a; }
+</style>
+
+<!-- 弹窗结构 -->
+<div class="booking-modal" id="bookModal">
+  <div class="booking-box">
+    <h3>预订成功</h3>
+    <p id="modalText">订单已加入「我的订单」</p>
+    <button onclick="closeModal()">知道了</button>
+  </div>
+</div>
+
+<!-- 通用脚本 -->
+<script>
+  /* ===== 弹窗控制 ===== */
+  function openModal(text = '订单已加入「我的订单」') {
+    document.getElementById('modalText').textContent = text;
+    document.getElementById('bookModal').style.display = 'flex';
+  }
+  function closeModal() {
+    document.getElementById('bookModal').style.display = 'none';
+  }
+
+  /* ===== 统一预订逻辑（含类型判断） ===== */
+  function bookNow(name, price, img = 'travel-images/default.jpg', type = '线路') {
+  const user = JSON.parse(localStorage.getItem('currentUser'));
+  if (!user) { openModal('请先登录！'); return; }
+
+  const orderId = 'O' + Date.now() + Math.floor(Math.random() * 100);
+  const order = {
+    orderId,
+    type: type,
+    name: name,
+    img: img,
+    total: price,
+    createAt: new Date().toLocaleString(),
+    status: '已支付'
+  };
+
+  if (type === '酒店') {
+    const inDate  = prompt('请输入入住日期 (格式: YYYY-MM-DD):');
+    const outDate = prompt('请输入离店日期 (格式: YYYY-MM-DD):');
+    if (!inDate || !outDate) { openModal('日期不能为空！'); return; }
+    const nights = Math.ceil((new Date(outDate) - new Date(inDate)) / 86400000);
+    order.inDate  = inDate;
+    order.outDate = outDate;
+    order.nights  = nights;
+  }
+
+  // 防止重复下单
+  let orders = JSON.parse(localStorage.getItem('myOrders') || '[]');
+  if (orders.some(o => o.name === name && o.total == price)) {
+    openModal('订单已存在！', 'warning');
+    return;
+  }
+
+  orders.unshift(order);
+  localStorage.setItem('myOrders', JSON.stringify(orders));
+  openModal(); // 不跳转
+}
+
+  /* ===== 为所有「立即预订」按钮绑定事件 ===== */
+  document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.book-btn').forEach(btn =>
+    btn.addEventListener('click', e => {
+      const card = e.target.closest('li') || e.target.closest('.route-card') || e.target.closest('.abroad-card');
+      const name = card.querySelector('strong')?.textContent || card.querySelector('.route-title')?.textContent || '未知名称';
+      const price = card.textContent.match(/￥(\d+)/)?.[1] || '0';
+      const img  = card.querySelector('img')?.src || 'travel-images/default.jpg';
+      const type = location.pathname.includes('hotel') ? '酒店' : '线路';
+      bookNow(name, price, img, type);
+    }, { once: true }) // ← 只点一次
+  );
+});
+</script>
+<!-- ===== 预订功能追加完成 ===== -->                                                   
+</body>                                                                                <!-- 页面主体结束 -->
+</html>

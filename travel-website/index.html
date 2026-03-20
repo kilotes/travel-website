@@ -1,0 +1,109 @@
+<!-- index.html -->                                                                    <!-- 文件说明：旅游网首页 -->
+
+<!DOCTYPE html>                                                                        <!-- 声明文档类型为 HTML5 -->
+<html lang="zh-CN">                                                                    <!-- 根元素，语言设为简体中文 -->
+<head>
+  <meta charset="UTF-8" />                                                             <!-- 设置字符编码为 UTF-8 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>              <!-- 响应式视口设置 -->
+  <title>旅游网 - 首页</title>                                                         <!-- 浏览器标签页标题 -->
+  <link rel="stylesheet" href="css/style1.css" />                                       <!-- 引入基础样式表 -->
+  
+</head>
+
+<body>
+  <header>                                                                             <!-- 页头区域 -->
+    <nav>                                                                              <!-- 导航栏容器 -->
+      <ul>                                                                             <!-- 主导航菜单（无序列表） -->
+        <li><a href="index.html">首页</a></li>                                         <!-- 首页（当前页高亮） -->
+        <li><a href="domestic-long.html">国内长线</a></li>                             <!-- 国内长线链接 -->
+        <li><a href="domestic-short.html">国内短线</a></li>                            <!-- 国内短线链接 -->
+        <li><a href="abroad.html">出境游</a></li>                                      <!-- 出境游链接 -->
+        <li><a href="theme-tour.html">主题游</a></li>                                  <!-- 主题游链接 -->
+        <li><a href="hotel-list.html">酒店预订</a></li>                                <!-- 酒店预订链接 -->
+        <li><a href="strategy-index.html">攻略分享</a></li>                            <!-- 攻略分享链接 -->
+        <li><a href="user-info.html">个人中心</a></li>                                <!-- 个人中心链接 -->
+        <li><a href="about-us.html">关于我们</a></li>                                  <!-- 关于我们链接 -->
+      </ul>                                                                            <!-- 导航菜单结束 -->
+
+      <div class="user">                                                               <!-- 用户信息区 -->
+        <span id="username">游客</span>                                                <!-- 默认显示“游客” -->
+        <a href="login.html">登录</a> | <a href="register.html">注册</a>               <!-- 登录/注册链接 -->
+      </div>                                                                           <!-- 用户信息区结束 -->
+    </nav>                                                                             <!-- 导航栏结束 -->
+  </header>
+
+                                                                          <!-- 轮播区结束 -->
+
+  <main>                                                                               <!-- 页面主体内容 -->
+    <section class="search">                                                           <!-- 搜索区域 -->
+      <h2>搜索旅游线路</h2>                                                            <!-- 区域标题 -->
+      <form onsubmit="jumpToList(event)">                                              <!-- 表单：提交时执行跳转逻辑 -->
+        <input type="text" id="searchInput" placeholder="输入目的地" required />        <!-- 输入框：必填 -->
+        <button type="submit">搜索</button>                                            <!-- 搜索按钮 -->
+      </form>                                                                           <!-- 搜索表单结束 -->
+    </section>                                                                         <!-- 搜索区域结束 -->
+
+    <section class="time">                                                             <!-- 当前时间区域 -->
+      <p>当前时间：<span id="currentTime"></span></p>                                   <!-- 动态显示时间 -->
+    </section>                                                                         <!-- 时间区域结束 -->
+    <!-- 图片轮播区 -->
+  <section class="banner">                                                             <!-- 轮播图容器 -->
+    <img src="travel-images/snowlake.jpg" alt="轮播1">                                 <!-- 第一张图 -->
+    <img src="travel-images/sunsetbeach.jpg" alt="轮播2">                              <!-- 第二张图 -->
+  </section>   
+  </main>                                                                              <!-- 主体内容结束 -->
+
+  <script src="js/common.js"></script>                                                 <!-- 引入公共脚本（若有） -->
+
+  <script>
+    /* 实时显示当前时间 */
+    function updateTime() {
+      const now = new Date();
+      document.getElementById('currentTime').innerText = now.toLocaleString();         // 格式化本地时间
+    }
+    setInterval(updateTime, 1000);                                                     // 每秒更新
+    updateTime();                                                                      // 首次立即执行
+
+    /* 搜索关键词 → 对应列表页 */
+    function jumpToList(e) {
+      e.preventDefault();                                                              // 阻止表单默认提交
+      const key = document.getElementById('searchInput').value.trim().toLowerCase();   // 获取并标准化输入
+
+      // 关键词-页面对照表（可扩展）
+      const map = {
+        '欧洲': 'abroad.html',
+        '国内长线': 'domestic-long.html',
+        '国内短线': 'domestic-short.html',
+        '西藏': 'domestic-long.html',
+        '新疆': 'domestic-long.html',
+        '青海湖': 'domestic-long.html',
+        '苏州': 'domestic-short.html',
+        '西湖': 'domestic-short.html',
+        '曼谷': 'abroad.html',
+        '日本': 'abroad.html',
+      };
+
+      const target = map[key] || 'domestic-long.html';                                 // 默认跳国内长线
+      location.href = target + '?keyword=' + encodeURIComponent(key);                // 携带关键词参数
+    }
+
+    /* 显示登录用户名 */
+    const user = JSON.parse(localStorage.getItem('currentUser'));
+    if (user) {
+      document.getElementById('username').innerText = user.username;                   // 已登录则显示用户名
+    }
+
+    /* 简单轮播：每 4 秒切换一张图片 */
+    const imgs = document.querySelectorAll('.banner img');
+    let idx = 0;
+    setInterval(() => {
+      imgs[idx].style.display = 'none';                                                // 隐藏当前图
+      idx = (idx + 1) % imgs.length;                                                   // 计算下标（循环）
+      imgs[idx].style.display = 'block';                                               // 显示下一张
+    }, 4000);
+    // 初始状态：只显示第一张
+    imgs.forEach((img, i) => img.style.display = i ? 'none' : 'block');
+  </script>
+
+</body>
+</html>

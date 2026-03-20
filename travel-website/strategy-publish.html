@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"/>
+  <title>发布攻略 - 旅游网</title>
+  <link rel="stylesheet" href="css/style1.css">
+
+  
+  <style>
+    .booking-modal {
+      position: fixed; left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,.45);
+      display: none; align-items: center; justify-content: center;
+      z-index: 9999;
+    }
+    .booking-box {
+      background: #fff; padding: 28px 36px; border-radius: 12px;
+      box-shadow: 0 8px 32px rgba(0,0,0,.18);
+      text-align: center; min-width: 300px;
+    }
+    .booking-box h3 {
+      margin: 0 0 12px; color: #ff7e5f;
+    }
+    .booking-box p {
+      margin: 0 0 20px; color: #555;
+    }
+    .booking-box button {
+      padding: 10px 24px; background: #ff7e5f; color: #fff;
+      border: none; border-radius: 6px; cursor: pointer; font-size: 15px;
+    }
+    .booking-box button:hover {
+      background: #ff9a7a;
+    }
+
+    /* 仿图一卡片系统 */
+    .route-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 30px;
+    }
+    .route-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+    }
+
+    .route-title {
+      font-size: 24px;
+      color: #2d2d2d;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+    .route-sub {
+      color: #777;
+      font-size: 14px;
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .publish-form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .publish-form label {
+      font-weight: 600;
+      color: #555;
+    }
+    .publish-form input,
+    .publish-form textarea,
+    .category-select {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 15px;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .publish-form input:focus,
+    .publish-form textarea:focus,
+    .category-select:focus {
+      border-color: #ff7e5f;
+      box-shadow: 0 0 0 3px rgba(255, 126, 95, 0.2);
+      outline: none;
+    }
+    .publish-form button {
+      width: 200px;
+      padding: 12px;
+      background: #ff7e5f;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .publish-form button:hover {
+      background: #ff9a7a;
+    }
+    .publish-back {
+      text-align: center;
+      margin-top: 20px;
+    }
+    .publish-back a {
+      color: #ff7e5f;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    @media (max-width: 600px) {
+      .route-card { max-width: 100%; margin: 0 15px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav>
+      <ul>
+        <li><a href="index.html">首页</a></li>
+        <li><a href="strategy-index.html">攻略分享</a></li>
+        <li><a href="strategy-publish.html">发布攻略</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 头部标题 -->
+    <div class="route-header">
+      <h2>发布攻略</h2>
+      <p>分享你的旅行故事</p>
+    </div>
+
+    <!-- 发布卡片（仿图一 route-card） -->
+    <div class="route-card">
+      <div class="route-title">发布新攻略</div>
+      <div class="route-sub">填写信息，立即分享</div>
+
+      <form class="publish-form" id="publishForm">
+        <label>攻略标题：<input type="text" id="title" required placeholder="请输入攻略标题"/></label>
+
+        <!-- ① 新增：必填分类选择 -->
+        <label>攻略分类：
+          <select id="category" class="category-select" required>
+            <option value="">请选择分类</option>
+            <option value="美食">美食攻略</option>
+            <option value="景点">景点攻略</option>
+            <option value="交通">交通攻略</option>
+          </select>
+        </label>
+
+        <label>攻略内容：<textarea id="content" rows="8" required placeholder="请输入攻略内容"></textarea></label>
+        <label>上传图片：<input type="file" id="image" accept="image/*"/></label>
+
+        <button type="submit">立即发布</button>
+      </form>
+
+      <div class="publish-back">
+        <a href="strategy-index.html">返回攻略首页</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+document.getElementById('publishForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+
+  const user = JSON.parse(localStorage.getItem('currentUser'));
+  if (!user) {
+    openModal('请先登录！');
+    return;
+  }
+
+  const title    = document.getElementById('title').value.trim();
+  const content  = document.getElementById('content').value.trim();
+  const category = document.getElementById('category').value;
+
+  if (!category) { openModal('请选择分类！'); return; }
+  if (!title || !content) { openModal('标题和内容不能为空！'); return; }
+
+  const id  = 'S' + Date.now() + Math.floor(Math.random() * 100);
+  const img = document.getElementById('image').files[0]
+              ? URL.createObjectURL(document.getElementById('image').files[0])
+              : 'travel-images/default.jpg';
+
+  const strategy = {
+    id,
+    type: category,
+    title,
+    content,
+    img,
+    author: user.username,
+    createAt: new Date().toLocaleString()
+  };
+
+  /* ===== 统一 key 名：首字母大写 + Strategies ===== */
+  const key = category + 'Strategies';   // 如 "美食Strategies"
+  let list  = JSON.parse(localStorage.getItem(key) || '[]');
+  list.unshift(strategy);
+  localStorage.setItem(key, JSON.stringify(list));
+
+  openModal('发布成功！', '正在跳转...');
+  setTimeout(() => {
+    location.href = 'strategy-index.html';   // 1 秒后跳转
+  }, 1000);
+});
+
+function openModal(title = '提示', text = '操作成功') {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalText').textContent  = text;
+  document.getElementById('bookModal').style.display = 'flex';
+}
+function closeModal() {
+  document.getElementById('bookModal').style.display = 'none';
+}
+</script>
+<div class="booking-modal" id="bookModal">
+  <div class="booking-box">
+    <h3 id="modalTitle">提示</h3>
+    <p id="modalText">操作成功</p>
+    <button onclick="closeModal()">知道了</button>
+  </div>
+</div>
+</body>
+</html>

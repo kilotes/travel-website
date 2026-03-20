@@ -1,0 +1,328 @@
+/* style.css - 整合优化版 */
+
+/* ========== 全局样式系统 ========== */
+:root {
+    /* 色彩系统 */
+    --primary: #ff7e5f;        /* 主色：暖橙 */
+    --primary-light: #ff9a7a;  /* 主色浅调 */
+    --primary-dark: #e86a4c;   /* 主色深调 */
+    --secondary: #feb47b;      /* 辅色：浅橙 */
+    --dark: #2d2d2d;           /* 深灰：文字/背景 */
+    --light: #f9f9f9;          /* 浅灰：背景/分隔 */
+    --white: #ffffff;          /* 纯白 */
+    --gray: #e0e0e0;           /* 中灰：边框/分割线 */
+    --gray-light: #f0f0f0;     /* 浅灰：次要背景 */
+    
+    /* 视觉参数 */
+    --radius-sm: 6px;          /* 小圆角 */
+    --radius-md: 12px;         /* 中圆角 */
+    --radius-lg: 16px;         /* 大圆角 */
+    --shadow-xs: 0 2px 4px rgba(0,0,0,0.05);  /* 微阴影 */
+    --shadow-sm: 0 2px 6px rgba(0,0,0,0.08);  /* 小阴影 */
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.12); /* 中阴影 */
+    --shadow-lg: 0 8px 24px rgba(0,0,0,0.15); /* 大阴影 */
+    
+    /* 间距系统 */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    
+    /* 过渡动画 */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+    --transition-slow: 0.5s ease;
+  }
+  
+  /* ========== 基础重置 ========== */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+    background: linear-gradient(135deg, #fff1eb 0%, #ace0f9 100%);
+    color: var(--dark);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+  
+  /* ========== 布局组件 ========== */
+  header {
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    box-shadow: var(--shadow-md);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  
+  nav {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px var(--space-lg);
+  }
+  
+  main {
+    max-width: 1200px;
+    margin: var(--space-xl) auto;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    padding: var(--space-xl);
+    backdrop-filter: blur(8px);
+  }
+  
+  /* ========== 导航组件 ========== */
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: var(--space-sm);
+  }
+  
+  nav li {
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-xs);
+    transition: all var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  nav li::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary);
+    transition: width var(--transition-normal);
+  }
+  
+  nav a {
+    color: var(--dark);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 10px 18px;
+    display: block;
+    transition: color var(--transition-normal);
+  }
+  
+  /* 导航交互效果 */
+  nav li:hover {
+    background: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+  }
+  
+  nav li:hover::after {
+    width: 100%;
+  }
+  
+  nav li:hover a {
+    color: var(--white);
+  }
+  
+  /* 当前页高亮 */
+  nav li.active a,
+  nav a[href*="index"],
+  nav a[href*="domestic-long"],
+  nav a[href*="domestic-short"],
+  nav a[href*="abroad"],
+  nav a[href*="theme-tour"],
+  nav a[href*="hotel-list"],
+  nav a[href*="strategy-index"],
+  nav a[href*="user-info"],
+  nav a[href*="about-us"] {
+    background: rgba(255, 126, 95, 0.15);
+    color: var(--primary);
+    border: 1px solid rgba(255, 126, 95, 0.3);
+  }
+  
+  /* ========== 用户信息区 ========== */
+  .user {
+    font-size: 14px;
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+  }
+  
+  .user span {
+    font-weight: 500;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+  }
+  
+  .user a {
+    color: var(--white);
+    text-decoration: none;
+    padding: 6px 12px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: var(--radius-sm);
+    transition: all var(--transition-fast);
+  }
+  
+  .user a:hover {
+    background: rgba(255, 255, 255, 0.3);
+    text-decoration: underline;
+  }
+  
+  /* ========== 表单组件 ========== */
+  .search, form {
+    text-align: center;
+    margin-bottom: var(--space-xl);
+  }
+  
+  input[type=text],
+  input[type=password],
+  input[type=date],
+  input[type=tel],
+  input[type=email],
+  textarea,
+  select {
+    padding: 12px 18px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--gray);
+    width: 300px;
+    transition: all var(--transition-fast);
+    font-size: 14px;
+    background: var(--white);
+  }
+  
+  input:focus,
+  textarea:focus,
+  select:focus {
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(255, 126, 95, 0.2);
+    transform: translateY(-1px);
+  }
+  
+  button {
+    background: var(--primary);
+    color: var(--white);
+    border: none;
+    padding: 12px 30px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    font-weight: 600;
+    font-size: 14px;
+    margin-left: var(--space-sm);
+  }
+  
+  button:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+  }
+  
+  button:active {
+    transform: translateY(0);
+  }
+  
+  /* ========== 图片与轮播 ========== */
+  img {
+    max-width: 100%;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition-slow);
+  }
+  
+  img:hover {
+    transform: scale(1.02);
+  }
+  
+  .banner {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    margin-bottom: var(--space-xl);
+    height: 500px;
+  }
+  
+  .banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  
+  /* ========== 列表组件 ========== */
+  ul#routeList,
+  ul#hotelList,
+  ul.content-list {
+    list-style: none;
+    padding: 0;
+  }
+  
+  ul.content-list li {
+    background: var(--white);
+    margin-bottom: var(--space-md);
+    padding: var(--space-lg);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all var(--transition-fast);
+    border-left: 4px solid transparent;
+  }
+  
+  ul.content-list li:hover {
+    transform: translateX(4px);
+    box-shadow: var(--shadow-md);
+    border-left-color: var(--primary);
+  }
+  
+  /* ========== 响应式设计 ========== */
+  @media (max-width: 768px) {
+    nav {
+      flex-direction: column;
+      gap: var(--space-md);
+      padding: var(--space-md);
+    }
+    
+    nav ul {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    
+    main {
+      margin: var(--space-md);
+      padding: var(--space-md);
+    }
+    
+    .banner {
+      height: 300px;
+    }
+    
+    input[type=text],
+    input[type=password] {
+      width: 100%;
+      margin-bottom: var(--space-sm);
+    }
+    
+    button {
+      width: 100%;
+      margin-left: 0;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    nav li a {
+      padding: 8px 12px;
+      font-size: 14px;
+    }
+    
+    .banner {
+      height: 200px;
+    }
+  }
